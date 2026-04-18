@@ -1,27 +1,29 @@
-'use client';
+'use client'
+import React, { useState} from 'react';
+import { IoMenu } from "react-icons/io5";
 
-import React, {useState} from 'react';
-import { IoMdMenu } from "react-icons/io";
+function Navbar() {
+    const [ IsOpen, setIsOpen ] = useState(false);
 
-export default function Navbar() { 
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+  return (
+    <nav className='relative flex justify-between items-center'>
 
-    return(
-        <nav className='relative flex justify-between items-center'>
-            <div>Logo</div>
-            <button className='md:hidden' onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                <IoMdMenu />
-            </button>
-            {isMenuOpen && (
-                <div className={`${isMenuOpen ? 'block' : 'hidden'} md:block absolute top-full left-0 w-full bg-white p-4
-          md:static md:w-auto md:p-0`}>
-                    <ul className ='flex items-center gap-2 flex-col md:flex-row'>
-                        <li>Home</li>
-                        <li>About</li>
-                        <li>Contact</li>
-                    </ul>
-                </div>
-            )}
-        </nav>
-    )
+        <div>Logo</div>
+
+        <button className='md:hidden' onClick={() => setIsOpen(!IsOpen)}>
+            <IoMenu />
+        </button>
+
+        <div className = {`${IsOpen ? 'block': 'hidden'}  top-full border-4 w-full bg-white p-4 absolute md:static md:block md:w-auto
+          `}>
+            <ul className='flex flex-col md:flex-row md:items-center gap-4'>
+                <li>Home</li>
+                <li>About</li>
+                <li>Contact</li>
+            </ul>
+        </div>
+    </nav>
+  );
 }
+
+export default Navbar;
